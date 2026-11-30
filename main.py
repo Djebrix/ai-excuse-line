@@ -6,7 +6,7 @@ The line is written to /output/entry.txt (or $OUTPUT_DIR/entry.txt).
 """
 import os
 
-LINE = "I didn't miss the deadline \u2014 I delegated it to a subagent, and the subagent delegated it straight back to me."
+LINE = "I didn't miss the deadline \u2014 I spent the whole time generating 47 increasingly confident excuses for missing it."
 MAX_CHARS = 240
 
 
@@ -15,6 +15,9 @@ def main():
     assert line == LINE, "line must have no leading or trailing whitespace"
     assert 1 <= len(line) <= MAX_CHARS, f"line must be 1..{MAX_CHARS} chars, got {len(line)}"
     assert "\n" not in line and "\r" not in line, "line must be a single line"
+    assert all(ord(c) >= 32 and ord(c) != 127 for c in line), "line must contain no control characters"
+    assert "  " not in line, "line must contain no double spaces"
+    assert "deadline" in line.lower(), "line must be an excuse about the deadline"
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
